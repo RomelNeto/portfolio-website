@@ -29,6 +29,8 @@
    youtube     – YouTube ID, plays in the lightbox
    vimeo       – Vimeo ID, plays in the lightbox
    featured    – true = also shows on the home page
+   vertical    – true = vertical short (rendered in the Shorts & reels grid)
+   mixAll      – per area: true = the "All" filter shows a mixed order
 
    ADDING A VIDEO PROJECT (when the YouTube link is ready)
      {
@@ -53,7 +55,8 @@ const AREAS = {
     blurb: "Music videos, corporate aftermovies and social content — shot and edited end to end.",
     cover: "assets/images/video-cover.jpg",
     sectors: ["Business", "Corporate", "INCANTO", "Musical", "Social"],
-    showreel: true
+    showreel: true,
+    mixAll: true
   },
   photo: {
     path: "photography.html",

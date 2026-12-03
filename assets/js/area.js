@@ -46,12 +46,58 @@
     countEl.textContent = visible.length + " " + (visible.length === 1 ? RN.T("project") : RN.T("projects"));
   }
 
+  /* "All" mixes the work so the page never opens on one client's block:
+     a seeded shuffle keeps the order stable between visits, and equal
+     sectors are pulled apart so no client fills the first rows.
+     A chosen filter keeps the declared order. */
+  var MIX_SEED = 20261113;
+
+  function mixRandom(n) {
+    return function () {
+      n = (n + 0x6d2b79f5) | 0;
+      var t = Math.imul(n ^ (n >>> 15), 1 | n);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function mixSectors(list) {
+    var out = list.slice();
+    var rnd = mixRandom(MIX_SEED);
+    var i, j, t, pass, swaps, k, m;
+
+    for (i = out.length - 1; i > 0; i--) {
+      j = Math.floor(rnd() * (i + 1));
+      t = out[i]; out[i] = out[j]; out[j] = t;
+    }
+
+    for (pass = 0; pass < 6; pass++) {
+      swaps = 0;
+      for (k = 1; k < out.length; k++) {
+        if (out[k].sector !== out[k - 1].sector) continue;
+        for (m = k + 1; m < out.length; m++) {
+          if (out[m].sector === out[k - 1].sector) continue;
+          t = out[k]; out[k] = out[m]; out[m] = t;
+          swaps++;
+          break;
+        }
+      }
+      if (!swaps) break;
+    }
+    return out;
+  }
+
   function paint() {
     visible = projects.filter(function (p) { return current === "all" || p.sector === current; });
     updateCount();
 
+    var mixing = area.mixAll && current === "all";
     landscape = visible.filter(function (p) { return !p.vertical; });
     portrait = visible.filter(function (p) { return p.vertical; });
+    if (mixing) {
+      landscape = mixSectors(landscape);
+      portrait = mixSectors(portrait);
+    }
 
     if (shortsWrap) {
       shortsWrap.hidden = portrait.length === 0;
