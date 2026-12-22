@@ -156,8 +156,11 @@
     paint();
   }
 
+  /* Deep link to one project: /video?project=aegyo-galaxy-k-pop-event */
+  var openedFromUrl = RN.openProjectFromUrl();
+
   /* Deep link to a sector: /photography?sector=Real%20estate */
-  if (filtersEl) {
+  if (!openedFromUrl && filtersEl) {
     var wantedSector = "";
     try {
       wantedSector = new URLSearchParams(location.search).get("sector") || "";

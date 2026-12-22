@@ -31,6 +31,9 @@
    featured    – true = also shows on the home page
    vertical    – true = vertical short (rendered in the Shorts & reels grid)
    mixAll      – per area: true = the "All" filter shows a mixed order
+   slug        – optional: the part after ?project= in the share link. Made from
+                 the title when left out — set it by hand if you rename a project
+                 and want the old links to keep working
 
    ADDING A VIDEO PROJECT (when the YouTube link is ready)
      {
@@ -1102,6 +1105,30 @@ const PROJECTS = [
   }
 
 ];
+
+/* Share links: every project gets a slug, used as ?project=<slug> on the
+   address bar and inside the lightbox. It is made from the English title,
+   before the PT translation below runs, so one link works in both languages. */
+(function () {
+  function slugify(text) {
+    return String(text)
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+  }
+
+  var taken = {};
+  PROJECTS.forEach(function (project) {
+    var base = project.slug || slugify(project.title) || "project";
+    var slug = base;
+    var n = 2;
+    while (taken[slug]) slug = base + "-" + n++;
+    taken[slug] = true;
+    project.slug = slug;
+  });
+})();
 
 /* The showreel: plays on the home page, on the Video page (looping preview)
    and from any "Watch the reel" button.

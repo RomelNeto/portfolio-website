@@ -146,5 +146,8 @@
   var yearEl = $("#year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  /* Shared project link opened on the home page: /?project=mentoria-acr */
+  RN.openProjectFromUrl();
+
   RN.revealAll();
 })();

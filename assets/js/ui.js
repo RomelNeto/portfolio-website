@@ -253,6 +253,7 @@
     lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
     lb.addEventListener("close", function () {
       document.body.classList.remove("lb-open");
+      syncProjectUrl(null);
       stopMedia();
       if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
     });
@@ -325,8 +326,51 @@
     }];
   }
 
+  /* The open project lives in the address bar: /photography?project=mentoria-acr */
+  function syncProjectUrl(project) {
+    try {
+      var url = new URL(location.href);
+      if (project && project.slug) url.searchParams.set("project", project.slug);
+      else url.searchParams.delete("project");
+      history.replaceState(history.state, "", url.pathname + url.search + url.hash);
+    } catch (e) { /* very old browser */ }
+  }
+
+  function projectBySlug(slug) {
+    var wanted = String(slug || "").toLowerCase();
+    if (!wanted) return null;
+    for (var i = 0; i < PROJECTS.length; i++) {
+      if (PROJECTS[i].slug === wanted) return PROJECTS[i];
+    }
+    return null;
+  }
+
   function openProject(project, trigger) {
+    syncProjectUrl(project);
     openLightbox(projectSlides(project), 0, trigger);
+  }
+
+  /* Opens the project named in ?project=, if there is one.
+     A link opened on the wrong area page is sent to the right one. */
+  function openProjectFromUrl() {
+    var slug = "";
+    try {
+      slug = new URLSearchParams(location.search).get("project") || "";
+    } catch (e) { /* very old browser */ }
+    var project = projectBySlug(slug);
+    if (!project) return false;
+
+    var areaKey = document.body.dataset.area;
+    if (areaKey && project.category !== areaKey) {
+      var area = AREAS[project.category];
+      if (area) {
+        location.replace(area.path + "?project=" + encodeURIComponent(project.slug));
+        return true;
+      }
+    }
+
+    openProject(project, null);
+    return true;
   }
 
   function cardMarkup(project, index, options) {
@@ -418,6 +462,8 @@
     reduceMotion: reduceMotion,
     lightbox: { open: openLightbox, close: closeLightbox },
     openProject: openProject,
+    openProjectFromUrl: openProjectFromUrl,
+    projectBySlug: projectBySlug,
     projectSlides: projectSlides,
     renderGrid: renderGrid,
     T: T,
