@@ -84,6 +84,9 @@ window.RN_PT = {
     "Rimar — Seaside Restaurant": "Rimar — Restaurante à Beira-mar",
     "Sintrense — Team Portraits": "Sintrense — Retratos de Equipa",
     "SANHACO — Product Photography": "SANHACO — Fotografia de Produto",
+    "SANHACO — Video 1": "SANHACO — Vídeo 1",
+    "SANHACO — Video 2": "SANHACO — Vídeo 2",
+    "SANHACO — Video 3": "SANHACO — Vídeo 3",
     "U.Dance — Dance Event": "U.Dance — Evento de Dança",
     "Almanossa — Live": "Almanossa — Ao Vivo",
     "Moda & Poses — Seaside": "Moda & Poses — Beira-mar",
@@ -113,6 +116,12 @@ window.RN_PT = {
       "Conteúdo curto para as redes sociais da Rimar. Captado em Sony A7 IV, editado em DaVinci Resolve.",
     "Food and drinks short for Mahalo Sushi. Shot on Sony A7 IV, edited and graded in DaVinci Resolve.":
       "Short de comida e bebida para o Mahalo Sushi. Captado em Sony A7 IV, editado e corrigido em DaVinci Resolve.",
+    "Skincare routine short for SANHACO — step 3 of 4, the moisturiser.":
+      "Short de rotina de skincare para a SANHACO — passo 3 de 4, o hidratante.",
+    "Skincare for 40+ — product short for SANHACO.":
+      "Skincare para maiores de 40 — short de produto para a SANHACO.",
+    "Korean skincare discovery — product short for SANHACO.":
+      "Descoberta de skincare coreano — short de produto para a SANHACO.",
     "Menu piece for social media, shot in the restaurant and edited in DaVinci Resolve.":
       "Peça de menu para redes sociais, captada no restaurante e editada em DaVinci Resolve.",
     "Photo-and-video short: stills graded in Lightroom, motion edited in DaVinci Resolve.":

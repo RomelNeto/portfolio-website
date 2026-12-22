@@ -31,6 +31,7 @@
    featured    – true = also shows on the home page
    vertical    – true = vertical short (rendered in the Shorts & reels grid)
    mixAll      – per area: true = the "All" filter shows a mixed order
+   pinned      – true = stays in front even when the area mixes its order
    slug        – optional: the part after ?project= in the share link. Made from
                  the title when left out — set it by hand if you rename a project
                  and want the old links to keep working
@@ -561,6 +562,51 @@ const PROJECTS = [
   },
 
   /* ---------------- VIDEO ---------------- */
+  {
+    title: "SANHACO — Video 1",
+    category: "video",
+    sector: "Business",
+    year: "2026",
+    role: "Studio · Camera",
+    image: "assets/images/videos/sanhaco-1.jpg",
+    gallery: [],
+    youtube: "mgB3MFMMbmE",
+    vertical: true,
+    ar: "9/16",
+    description: "Skincare routine short for SANHACO — step 3 of 4, the moisturiser.",
+    pinned: true,
+    featured: false
+  },
+  {
+    title: "SANHACO — Video 2",
+    category: "video",
+    sector: "Business",
+    year: "2026",
+    role: "Studio · Camera",
+    image: "assets/images/videos/sanhaco-2.jpg",
+    gallery: [],
+    youtube: "Kb0S9WySGMk",
+    vertical: true,
+    ar: "9/16",
+    description: "Skincare for 40+ — product short for SANHACO.",
+    pinned: true,
+    featured: false
+  },
+  {
+    title: "SANHACO — Video 3",
+    category: "video",
+    sector: "Business",
+    year: "2026",
+    role: "Studio · Camera",
+    image: "assets/images/videos/sanhaco-3.jpg",
+    gallery: [],
+    youtube: "yjWk3ryeRrw",
+    vertical: true,
+    ar: "9/16",
+    description: "Korean skincare discovery — product short for SANHACO.",
+    pinned: true,
+    featured: false
+  },
   {
     title: "Rimar — Social Short",
     category: "video",

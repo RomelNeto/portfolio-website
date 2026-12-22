@@ -62,7 +62,9 @@
   }
 
   function mixSectors(list) {
-    var out = list.slice();
+    /* pinned projects keep the front of the grid, in their declared order */
+    var pinned = list.filter(function (p) { return p.pinned; });
+    var out = list.filter(function (p) { return !p.pinned; });
     var rnd = mixRandom(MIX_SEED);
     var i, j, t, pass, swaps, k, m;
 
@@ -84,7 +86,7 @@
       }
       if (!swaps) break;
     }
-    return out;
+    return pinned.concat(out);
   }
 
   function paint() {
