@@ -90,6 +90,30 @@ const AREA_ORDER = ["video", "photo", "design", "motion"];
 const PROJECTS = [
 /* ---------------- PHOTOGRAPHY ---------------- */
   {
+    title: "SANHACO — Product Photography",
+    category: "photo",
+    sector: "Business",
+    year: "2026",
+    role: "Product photography · Retouch · Studio",
+    image: "assets/images/photos/sanhaco-product/01.jpg",
+    gallery: [
+      "assets/images/photos/sanhaco-product/01.jpg",
+      "assets/images/photos/sanhaco-product/02.jpg",
+      "assets/images/photos/sanhaco-product/03.jpg",
+      "assets/images/photos/sanhaco-product/04.jpg",
+      "assets/images/photos/sanhaco-product/05.jpg",
+      "assets/images/photos/sanhaco-product/06.jpg",
+      "assets/images/photos/sanhaco-product/07.jpg",
+      "assets/images/photos/sanhaco-product/08.jpg",
+      "assets/images/photos/sanhaco-product/09.jpg",
+      "assets/images/photos/sanhaco-product/10.jpg",
+      "assets/images/photos/sanhaco-product/11.jpg",
+      "assets/images/photos/sanhaco-product/12.jpg"
+    ],
+    featured: true,
+    featuredRank: 11
+  },
+  {
     title: "Real Estate — Portfolio",
     category: "photo",
     sector: "Real estate",
@@ -238,30 +262,6 @@ const PROJECTS = [
       "assets/images/photos/business-dance/07.jpg"
     ],
     featured: false
-  },
-  {
-    title: "Sanhaço — Product Photography",
-    category: "photo",
-    sector: "Business",
-    year: "2026",
-    role: "Product photography · Retouch · Studio",
-    image: "assets/images/photos/sanhaco-product/01.jpg",
-    gallery: [
-      "assets/images/photos/sanhaco-product/01.jpg",
-      "assets/images/photos/sanhaco-product/02.jpg",
-      "assets/images/photos/sanhaco-product/03.jpg",
-      "assets/images/photos/sanhaco-product/04.jpg",
-      "assets/images/photos/sanhaco-product/05.jpg",
-      "assets/images/photos/sanhaco-product/06.jpg",
-      "assets/images/photos/sanhaco-product/07.jpg",
-      "assets/images/photos/sanhaco-product/08.jpg",
-      "assets/images/photos/sanhaco-product/09.jpg",
-      "assets/images/photos/sanhaco-product/10.jpg",
-      "assets/images/photos/sanhaco-product/11.jpg",
-      "assets/images/photos/sanhaco-product/12.jpg"
-    ],
-    featured: true,
-    featuredRank: 11
   },
   {
     title: "Vespa Maia — Tokyo Lisboa",

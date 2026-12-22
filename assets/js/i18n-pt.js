@@ -83,7 +83,7 @@ window.RN_PT = {
     "Century21 — Agent Portraits": "Century21 — Retratos de Consultores",
     "Rimar — Seaside Restaurant": "Rimar — Restaurante à Beira-mar",
     "Sintrense — Team Portraits": "Sintrense — Retratos de Equipa",
-    "Sanhaço — Product Photography": "Sanhaço — Fotografia de Produto",
+    "SANHACO — Product Photography": "SANHACO — Fotografia de Produto",
     "U.Dance — Dance Event": "U.Dance — Evento de Dança",
     "Almanossa — Live": "Almanossa — Ao Vivo",
     "Moda & Poses — Seaside": "Moda & Poses — Beira-mar",
