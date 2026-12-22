@@ -10,3 +10,7 @@ Portfólio com página para cada área (1).html
 
 # CV pessoal (inclui telefone e email) - descomenta se quiseres publicar em /cv
 /cv
+
+# Originais 3000px das fotos de produto (35 MB). No site só entram as versões
+# web, em assets/images/photos/sanhaco-product/
+/assets/images/photos/Sanhaco fotos produto/
